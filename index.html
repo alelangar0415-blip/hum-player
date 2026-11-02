@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Security: code may only come from this app, Google sign-in and the lyrics-AI library; no other site can run code here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Vmlz54Bncyhl1P2Hj0JZqetgykuI+E1ooLRFHBuyS7o=' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; connect-src 'self' blob: data: https://ntfy.sh https://lrclib.net https://api.lemonsqueezy.com https://gateway.umami.is https://api.open-meteo.com https://www.googleapis.com https://accounts.google.com https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/ https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ag2UoyHqMLdslaGCs3G+x9GhmSk+SbqGcT7wa5JJELk=' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; connect-src 'self' blob: data: https://ntfy.sh https://lrclib.net https://api.lemonsqueezy.com https://gateway.umami.is https://api.open-meteo.com https://www.googleapis.com https://accounts.google.com https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/ https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob: https:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2829,7 +2829,7 @@ function setSongEq(on){
   const t = cur(); if (!t || !t.user) return;
   if (on){
     t.rec.eq = { bands: S.eq.bands.slice(), pre: S.eq.pre, voice: S.eq.voice }; touchSong(t.rec);
-    if (S.eqSnap !== undefined && !S.songEq){ if (S.eqSnap) store.set("eq", S.eqSnap); S.eqSnap = undefined; } // what you just changed is for this song only
+    if (S.eqSnap !== undefined && !S.songEq){ store.set("eq", S.eqSnap || null); S.eqSnap = undefined; } // what you just changed is for this song only (never touched before: the other songs stay flat)
     S.songEq = t.id; S.eq.auto = false; S.eq.preset = "De esta canción";
     toast(`Guardado: «${t.title}» siempre sonará con este ajuste.`);
   } else {
@@ -3307,7 +3307,10 @@ setInterval(() => {
   pausedN = 0;
   stallN = ct === stallAt ? stallN + 1 : 0; stallAt = ct;
   if (stallN === 4){ try { el.currentTime = ct + .05; } catch {} el.play().catch(() => {}); }
-  else if (stallN >= 9){ stallN = 0; playFail({ name: "MediaError" }); }
+  else if (stallN >= 15){
+    // only a file that really can't be read moves on; with its sound loaded (or the sound engine asleep) it just keeps trying
+    if (el.readyState < 3 && (!ctx || ctx.state === "running")){ stallN = 0; playFail({ name: "MediaError" }); } else stallN = 3;
+  }
 }, 1000);
 /* ---------- screen off on phones: the music keeps going ----------
    Some phones (iPhone above all, and some Android ones) stop the app's sound engine when the screen turns off,
@@ -4043,7 +4046,8 @@ function askToken(prompt){
   const tc = getTokenClient(); if (!tc) return Promise.reject(fail("loading"));
   if (tokenWait) tokenWait.rej(fail("popup_closed"));
   return new Promise((res, rej) => {
-    tokenWait = { res, rej };
+    const w = tokenWait = { res, rej };
+    setTimeout(() => { if (tokenWait === w){ tokenWait = null; rej(fail("popup_closed")); } }, 90000);
     const o = { prompt }; if (S.acct && S.acct.email) o.login_hint = S.acct.email;
     tc.requestAccessToken(o);
   });
@@ -4249,12 +4253,36 @@ function cleanPl(d){ // a playlist that came from the sync file: only plain text
     cover: safeCover(d.cover), genCover: safeImg(d.genCover), sharedFrom: typeof d.sharedFrom === "string" && /^[\w-]{10,200}$/.test(d.sharedFrom) ? d.sharedFrom : undefined,
     shareId: typeof d.shareId === "string" && /^[\w-]{10,200}$/.test(d.shareId) ? d.shareId : undefined, items };
 }
+// The song was removed in your Drive because it was there twice. If this device has its audio, that audio now
+// belongs to the copy that stays: nothing to download again, and if it is playing, it keeps playing.
+async function adoptDup(t){
+  const R = sync.remote && sync.remote.items, rec = t.rec;
+  if (!R || !rec.blob || !rec.name || !(rec.size > 0)) return false;
+  const k = Object.keys(R).find(k => k.startsWith("song:") && k !== "song:" + t.id && R[k] && !R[k].deleted && R[k].data && R[k].data.name === rec.name && +R[k].data.size === +rec.size);
+  if (!k) return false;
+  const keep = k.slice(5); let kt = BYID[keep];
+  if (kt && kt.user){ if (!kt.rec.blob){ kt.rec.blob = rec.blob; if (!kt.rec.pic && rec.pic) setPic(kt, rec.pic); await putRec(kt.rec); } }
+  else {
+    const d = R[k].data || {};
+    const nr = { ...rec, id: keep, cloud: R[k].f || null, u: R[k].updated, owner: S.acct && S.acct.email, title: str(d.title, 300) || rec.title, artist: str(d.artist, 300) || rec.artist, album: str(d.album, 300) || rec.album, added: +d.added || rec.added };
+    await putRec(nr); kt = addUserTrack(nr);
+  }
+  if (!kt.url && t.url && kt.rec.blob === rec.blob){ kt.url = t.url; t.url = null; } // the player may still be reading this file
+  const sw = a => { const out = []; a.forEach(x => { const y = x === t.id ? keep : x; if (!out.includes(y)) out.push(y); }); return out; };
+  const curId = cur() && cur().id;
+  S.queue = sw(S.queue); S.ctxList = sw(S.ctxList);
+  if (curId) S.qi = Math.max(0, S.queue.indexOf(curId === t.id ? keep : curId));
+  [audio, deckA, deckB, bgEl].forEach(el => { if (el && el.dataset.id === t.id) el.dataset.id = keep; });
+  if (S.liked.has(t.id)){ S.liked.delete(t.id); S.liked.add(keep); store.set("liked", [...S.liked]); }
+  await removeSong(t.id, { remote: true });
+  return true;
+}
 async function applyRemote(it){
   const i = it.key.indexOf(":"), kind = it.key.slice(0, i), id = it.key.slice(i + 1);
   if (!safeId(id)) return false; // not something the app wrote
   if (kind === "song"){
     const t = BYID[id];
-    if (it.deleted){ if (t && t.user && !((t.rec.u || 0) > it.updated)){ await removeSong(id, { remote: true }); return true; } return false; }
+    if (it.deleted){ if (t && t.user && !((t.rec.u || 0) > it.updated)){ if (!(await adoptDup(t))) await removeSong(id, { remote: true }); return true; } return false; }
     if (t && t.user){
       const rec = t.rec; let ch = false;
       if (it.updated > (rec.u || 0) && it.data){
@@ -4442,6 +4470,12 @@ function needFile(t, sec){
   const stop = msg => { S.playing = false; paint(); toast(msg); };
   if (!S.acct) return stop(`“${t.title}” está en tu Google Drive. Inicia sesión con Google para escucharla aquí.`);
   if (!t.rec.cloud){ scheduleSync(500); return stop(`“${t.title}” aún se está subiendo desde tu otro dispositivo. Prueba en un momento.`); }
+  if (!tokenOk() && Date.now() - (S.lastTap || 0) > 2500){ // the song changed by itself: no Google window without a tap
+    let j = -1; for (let k = S.qi + 1; k < S.queue.length; k++){ const nt = BYID[S.queue[k]]; if (nt && (!nt.user || nt.rec.blob)){ j = k; break; } }
+    sync.needAuth = true; paintAcct();
+    if (S.playing && j >= 0){ toast(`“${t.title}” aún no está en este dispositivo. Sigo con la siguiente; toca «Continuar» arriba para bajar las que faltan.`); markWhy("app"); playIndex(j); return; }
+    return stop(`“${t.title}” está solo en tu Drive. Toca ▶ para reconectar con Google y bajarla.`);
+  }
   if (!tokenOk()){ // this runs inside the tap on play, so Google may reconnect right away
     toast(`“${t.title}” está solo en tu Drive: Google se abre un momento para bajarla.`);
     askToken("").then(() => needFile(t, sec)).catch(() => stop("Vuelve a conectar con Google para descargar esta canción."));
@@ -4509,15 +4543,13 @@ async function dedupe(R){
   for (const ks of groups.values()){
     if (ks.length < 2) continue;
     const local = k => { const t = BYID[k.slice(5)]; return t && t.user ? t : null; };
-    ks.sort((a, b) => ((R[b].f ? 4 : 0) + (local(b) && local(b).rec.blob ? 2 : 0) - (R[b].data.added || 0) / 1e14) - ((R[a].f ? 4 : 0) + (local(a) && local(a).rec.blob ? 2 : 0) - (R[a].data.added || 0) / 1e14));
+    // every device must pick the same copy (before, each kept its own, and the other device lost its file):
+    // the one whose file is already in Drive, then the oldest, then by id
+    ks.sort((a, b) => ((R[b].f ? 1 : 0) - (R[a].f ? 1 : 0)) || ((+R[a].data.added || 0) - (+R[b].data.added || 0)) || (a < b ? -1 : a > b ? 1 : 0));
     const keepK = ks[0], keep = keepK.slice(5);
     for (const k of ks.slice(1)){
-      const id = k.slice(5), dup = local(k);
-      // keep the audio this device already has, under the id that stays (no need to download it again)
-      if (dup && dup.rec.blob && !BYID[keep]){
-        const rec = { ...dup.rec, id: keep, cloud: R[keepK].f || null, u: R[keepK].updated, owner: S.acct && S.acct.email };
-        await putRec(rec); addUserTrack(rec);
-      }
+      const id = k.slice(5);
+      // the audio this device has for the copy that goes away moves to the one that stays (see adoptDup)
       if (R[k].f && R[k].f !== R[keepK].f) trashFile(R[k].f);
       R[k] = { updated: now, deleted: true, data: null, f: null };
       const lk = R["like:" + id];
@@ -9344,7 +9376,7 @@ window.addEventListener("appinstalled", () => { installEvt = null; try { window.
 /* ---------- always the newest Hum ----------
    Hum asks the site for a new version when it opens, when you come back to it and every 30 minutes. If one arrives
    while you are listening, a small notice offers to update (it never reloads by itself, so your song is not cut). */
-const APP_V = "1.19.2";
+const APP_V = "1.19.3";
 if ("serviceWorker" in navigator && location.protocol === "https:"){
   let hadCtl = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(reg => {
