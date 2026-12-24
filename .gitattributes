@@ -3,3 +3,5 @@
 *.wasm binary
 *.onnx binary
 *.exe binary
+*.pak binary
+*.webp binary
