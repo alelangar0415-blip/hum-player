@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://gateway.umami.is; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0d0e13">
+<title>Hum: turn your own songs into karaoke</title>
+<meta name="description" content="Hum removes the vocals from music files you already own and scores you as you sing. Free for 7 days, no card. Then one payment of MX$100.">
+<link rel="canonical" href="https://alelangar0415-blip.github.io/hum-player/en/">
+<link rel="alternate" hreflang="es" href="https://alelangar0415-blip.github.io/hum-player/conoce/">
+<link rel="alternate" hreflang="en" href="https://alelangar0415-blip.github.io/hum-player/en/">
+<link rel="alternate" hreflang="x-default" href="https://alelangar0415-blip.github.io/hum-player/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hum Player">
+<meta property="og:title" content="Turn your own songs into karaoke">
+<meta property="og:description" content="Hum removes the vocals from music files you already own. Free for 7 days, no card.">
+<meta property="og:url" content="https://alelangar0415-blip.github.io/hum-player/en/">
+<meta property="og:image" content="https://alelangar0415-blip.github.io/hum-player/en/hum-karaoke.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:500 800;font-display:swap;src:url(../fonts/BricolageGrotesque-latin-1.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400 700;font-display:swap;src:url(../fonts/Figtree-latin-3.woff2) format("woff2")}
+:root{--bg:#0d0e13;--up:#15161e;--line:#2a2b36;--fg:#eceaf3;--muted:#a9a8ba;--accent:#f2b544;--ink:#1b1400;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Figtree,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,9vw,88px)}
+h2{font-size:clamp(30px,5vw,46px)}
+h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+a{color:var(--accent)}
+.in{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.marca{display:flex;align-items:center;gap:10px;font:800 24px/1 "Bricolage Grotesque",sans-serif}
+.marca img{width:32px;height:32px;border-radius:50%}
+.top a{display:inline-flex;align-items:center;min-height:44px}
+.hero{padding:32px 0 64px}
+.hero .in{display:grid;gap:48px;align-items:center}
+.hero p{color:var(--muted);font-size:20px;max-width:34ch;margin-top:20px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.dos{background:none;color:var(--fg);border-color:#565768}
+.hero .nota{font-size:15px;margin-top:16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tel{width:min(300px,76vw);height:auto;aspect-ratio:437/898;border-radius:14.2%/6.9%;margin:0 auto;display:block}
+@media (min-width:820px){.hero .in{grid-template-columns:1.35fr 1fr}.hero{padding:40px 0 80px}}
+.voz{background:var(--up)}
+.voz p{color:var(--muted);max-width:52ch;margin-top:16px}
+.sw{position:absolute;opacity:0;width:1px;height:1px}
+.op{display:inline-flex;margin-top:28px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.op label{display:flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;color:var(--muted);cursor:pointer}
+#con:checked~.op [for=con],#sin:checked~.op [for=sin]{background:var(--accent);color:var(--ink)}
+#con:focus-visible~.op [for=con],#sin:focus-visible~.op [for=sin]{outline:3px solid var(--fg);outline-offset:2px}
+.ondas{margin-top:28px;display:grid;gap:4px}
+.ondas svg{display:block;width:100%;height:84px;overflow:visible}
+.ondas path{fill:none;stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ondas span{font-weight:600}
+.pv path{stroke:var(--accent)}
+.pv,.pv span{transition:opacity .35s}
+.pv svg{transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.pm path{stroke:var(--fg)}
+#sin:checked~.ondas .pv{opacity:.35}
+#sin:checked~.ondas .pv svg{transform:scaleY(.02)}
+.fiesta .lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:36px}
+.fiesta p{color:var(--muted);margin-top:8px}
+.et{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--accent)}
+.antes{border-top:1px solid var(--line)}
+.antes .in{display:grid;gap:32px}
+@media (min-width:820px){.antes .in{grid-template-columns:1fr 1.4fr}}
+.antes ul{margin:0;padding:0;list-style:none}
+.antes li{padding:18px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.antes li:first-child{padding-top:0}
+.antes b{display:block;color:var(--fg)}
+.precio{background:var(--accent);color:var(--ink)}
+.precio .in{display:grid;gap:32px;align-items:end}
+@media (min-width:820px){.precio .in{grid-template-columns:1fr 1fr}}
+.precio .cifra{font:800 clamp(72px,14vw,132px)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+.precio .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.precio a:not(.btn){color:var(--ink)}
+.precio .cifra{margin:8px 0 20px}
+.precio ol{margin:0;padding-left:22px}
+.precio li{padding:4px 0}
+.precio :focus-visible{outline-color:var(--ink)}
+.dudas .in{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:600;font-size:18px;cursor:pointer}
+details p{color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.pv,.pv span,.pv svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in" style="display:block"><div class="top"><span class="marca"><img src="../icons/icon-192.png" alt="" width="32" height="32">hum</span><span><a href="../conoce/" hreflang="es" lang="es" style="margin-right:20px">Español</a><a href="#precio">Price</a></span></div></div>
+  <div class="in">
+    <div>
+      <h1>Your songs, as karaoke.</h1>
+      <p>Hum removes the vocals from the music you already own and scores you while you sing. Pay once and keep it.</p>
+      <div class="acc">
+        <a class="btn" data-umami-event="sale-en-probar" href="../">Try it free for 7 days</a>
+        <a class="btn dos" data-umami-event="sale-en-comprar-arriba" href="https://humusicof.lemonsqueezy.com/checkout/buy/185b9e40-5b22-4654-b61e-3a5039d3bbbf">Buy for MX$100</a>
+      </div>
+      <p class="nota">No card or sign-up for the trial. MX$100 is about 5 US dollars.</p>
+    </div>
+    <img class="tel" src="../conoce/hum-telefono.webp" width="437" height="898" alt="Hum on a phone, playing a song">
+  </div>
+</header>
+
+<main>
+<section class="voz"><div class="in">
+  <h2>The voice goes. The music stays.</h2>
+  <p>An AI separates the voice on your own computer. Your song isn’t uploaded to any server to do it, and your original file doesn’t change.</p>
+  <input class="sw" type="radio" name="v" id="con" checked><input class="sw" type="radio" name="v" id="sin">
+  <div class="op"><label for="con">With vocals</label><label for="sin">Karaoke</label></div>
+  <div class="ondas" aria-hidden="true">
+    <div class="pv"><span>Voice</span><svg viewBox="0 0 1000 84" preserveAspectRatio="none"><path d="M0 42C30 42 40 30 62 30S98 58 124 58 158 18 186 18 220 66 248 66 280 26 308 26 340 54 366 54 398 10 428 10 462 72 492 72 524 22 552 22 586 60 612 60 644 16 674 16 706 64 734 64 768 30 796 30 830 54 856 54 890 24 918 24 960 42 1000 42"/></svg></div>
+    <div class="pm"><span>Music</span><svg viewBox="0 0 1000 84" preserveAspectRatio="none"><path d="M0 42C80 42 110 66 170 66S270 14 340 14 440 62 510 62 610 20 680 20 780 58 850 58 940 42 1000 42"/></svg></div>
+  </div>
+</div></section>
+
+<section class="fiesta"><div class="in">
+  <h2>Ready for your next party</h2>
+  <div class="lista">
+    <div><h3>Singing battles</h3><p>Two people, one song. Hum listens, gives points and says who won.</p><span class="et">Hum Full</span></div>
+    <div><h3>Party jukebox with a QR code</h3><p>Guests scan a code and vote for the next song from their phones.</p><span class="et">Free</span></div>
+    <div><h3>DJ transitions</h3><p>Each song comes in over the last one, with no silence between them.</p><span class="et">Hum Full</span></div>
+  </div>
+</div></section>
+
+<section class="antes"><div class="in">
+  <h2>Before you start</h2>
+  <ul>
+    <li><b>You need your own music files</b>Hum plays the MP3, M4A or FLAC files you already have. It doesn’t come with songs.</li>
+    <li><b>Prepare the karaoke on a computer</b>The first time, it downloads the AI (181 MB). Each song is prepared only once.</li>
+    <li><b>Sing it anywhere</b>Sign in with your Google account and the songs you prepared play on your phone too.</li>
+  </ul>
+</div></section>
+
+<section class="precio" id="precio"><div class="in">
+  <div><h2>One payment</h2><p class="cifra">MX$100</p><p>About 5 US dollars, charged in Mexican pesos. No subscription, on up to 5 of your devices. If it’s not for you, we refund everything within 14 days. Taxes depend on your country.</p></div>
+  <div>
+    <ol><li>Pay by card or PayPal on Lemon Squeezy.</li><li>Get your key by email.</li><li>Paste it into Hum and everything unlocks.</li></ol>
+    <div class="acc"><a class="btn" data-umami-event="sale-en-comprar-precio" href="https://humusicof.lemonsqueezy.com/checkout/buy/185b9e40-5b22-4654-b61e-3a5039d3bbbf">Buy Hum Full</a></div>
+    <p style="margin-top:16px"><a href="../precios.html">Compare free and full (in Spanish)</a></p>
+  </div>
+</div></section>
+
+<section class="dudas"><div class="in">
+  <h2>Common questions</h2>
+  <details><summary>What happens after 7 days?</summary><p>Hum stays free for listening to your music on shuffle, with up to 6 skips an hour. Karaoke, effects and picking any song are part of Hum Full.</p></details>
+  <details><summary>Can it remove vocals from Spotify songs?</summary><p>No. Karaoke works with the audio files you add to Hum.</p></details>
+  <details><summary>Which devices does it work on?</summary><p>In the browser, on Android, on iPhone and on Windows. No app store needed: it opens from the link and you can install it.</p></details>
+</div></section>
+</main>
+
+<footer><div class="in"><a href="../precios.html">Prices (Spanish)</a><a href="../terminos.html">Terms and refunds (Spanish)</a><a href="../privacidad.html">Privacy (Spanish)</a><a href="mailto:alelangar1504@gmail.com">Contact</a></div></footer>
+<script defer src="../stats.js" data-website-id="be7a51a6-ab9b-4c9e-84e9-861779097249" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-domains="alelangar0415-blip.github.io"></script>
+</body>
+</html>
