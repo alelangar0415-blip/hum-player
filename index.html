@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <!-- Security: code may only come from this app, Google sign-in and the lyrics-AI library; no other site can run code here -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ohiYFPbl/uxy4NHyeQjku/WSKssUFUnleIjP0b7VmEY=' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; connect-src 'self' blob: data: https://ntfy.sh https://lrclib.net https://api.lemonsqueezy.com https://gateway.umami.is https://api.open-meteo.com https://itunes.apple.com https://www.googleapis.com https://accounts.google.com https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/ https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xekNDRqsJte+3h5gDx5fQyhsKMseduaLsT0v/Rvy95U=' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2 https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/ https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/; connect-src 'self' blob: data: https:; img-src 'self' data: blob: https:; media-src 'self' blob: data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' data: https://fonts.gstatic.com; frame-src https://accounts.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -557,6 +557,11 @@ input[type=range].vs::-moz-range-thumb{width:18px;height:18px}
 .acct-st .ok svg{width:14px;height:14px}
 .keep-ask{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .keep-ask p{margin:0 0 4px;flex:1 0 100%}
+.facts.acct-facts dd{white-space:normal;overflow:visible;font-size:12px;letter-spacing:-.02em}
+.kept{margin:10px 0;color:var(--muted);font-size:13px}
+.kept summary{cursor:pointer;padding:6px 0}
+.kept ul{margin:6px 0;padding-left:18px}
+.kept p{margin:6px 0}
 .acct-facts{margin:0 0 12px}
 .g-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:48px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px var(--f-body);border:1px solid #dadce0;margin:4px 0 0}
 .g-btn:hover{background:#f3f4f6}
@@ -985,6 +990,26 @@ button:active,.tile:active,.card:active,.hx:active,.lib-item:active{transform:sc
 .pod-ep.on b{color:var(--accent)}
 .pod-ep small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pod-ep .pi{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--raise)}
+.pod-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center}
+.pod-dl{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);position:relative;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.pod-dl.on{color:var(--accent)}
+.pod-dl.arm{color:#fff;background:#c93a3a}
+.pod-dl.busy{color:var(--fg)}
+.pod-dl.busy::before{content:"";position:absolute;inset:4px;border-radius:50%;padding:3px;background:conic-gradient(var(--accent) var(--p,0%),var(--line) 0);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pod-dl.busy.wait::before{animation:spin 1.1s linear infinite}
+.pod-sum{color:var(--muted);font-size:13px;font-weight:500;margin-left:8px}
+.net-l{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:0 8px 10px 74px}
+.net-l a,.net-l button{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;background:var(--raise);color:inherit;font-size:13px;font-weight:600;text-decoration:none}
+.net-l a:hover,.net-l button:hover{background:var(--line)}
+.net-go{margin:18px 0 6px;display:inline-flex;align-items:center;gap:10px;max-width:100%}
+.net-go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-net .pod-jump,.pod-net #podMv,.app:not(.pod-net) #podNet{display:none}
+#podFp.pod-net .pod-jump,#podFp:not(.pod-net) #podNet{display:none}
+#podNet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#podNet a{color:inherit;text-decoration:none}
+#podFp.pod-net .fp-ctrl{justify-content:center;position:relative}
+#podFp.pod-net #podSleep{position:absolute;right:4px}
+.net-l{padding-top:0}
 .pod-ep .pr{display:block;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line) var(--p))}
 .pod-card{text-align:left;width:100%}
 .pod-card img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover;background:var(--raise);margin-bottom:10px}
@@ -1386,7 +1411,7 @@ html.skin-retro body::before{content:"";position:fixed;inset:0;z-index:100;point
   <div class="fp-in">
     <div class="fp-top">
       <button type="button" class="ib" data-act="pod-fp-close" aria-label="Cerrar la vista en grande" id="podFpX"></button>
-      <span>Podcast</span><i style="width:36px"></i>
+      <span id="podKind">Podcast</span><i style="width:36px"></i>
     </div>
     <div class="pod-stage" id="podStage"><img id="podArt" alt=""><video id="podEl" playsinline preload="metadata"></video><button type="button" class="ib" data-act="vid-full" aria-label="Pantalla completa" id="podFull"></button></div>
     <div class="fp-meta"><div data-notr><h2 id="podT"></h2><button type="button" class="pod-link" data-act="pod-show" id="podS"></button></div></div>
@@ -1401,7 +1426,7 @@ html.skin-retro body::before{content:"";position:fixed;inset:0;z-index:100;point
       <button type="button" class="ib pod-jump" data-act="pod-fwd" aria-label="Avanzar 30 segundos">+30</button>
       <button type="button" class="ib" data-act="sleep" aria-label="Modo dormir" id="podSleep"></button>
     </div>
-    <div class="fp-extra"><button type="button" class="pill" data-act="mv" data-mv="pod" id="podMv"></button></div>
+    <div class="fp-extra"><button type="button" class="pill" id="podDl" data-pod-dl=""></button><button type="button" class="pill" data-act="mv" data-mv="pod" id="podMv"></button><div id="podNet"></div></div>
     <p class="pod-d" id="podD" data-notr hidden></p>
   </div>
 </section>
@@ -2300,7 +2325,7 @@ function opener(name, v, stores){
     if (dbp) return dbp;
     const once = () => new Promise((res, rej) => {
       try { const r = indexedDB.open(name, v);
-        r.onupgradeneeded = () => { const d = r.result;
+        r.onupgradeneeded = e => { const d = r.result; if (!e.oldVersion) FRESH.add(name); // it did not exist: first visit, or the browser erased it
           stores.forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: "id" }); }); };
         r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); r.onblocked = () => rej(new Error("blocked"));
       } catch (e){ rej(e); }
@@ -2318,6 +2343,7 @@ function opener(name, v, stores){
     return dbp;
   };
 }
+const FRESH = new Set();
 const idb = opener("hum-library", 3, ["songs", "playlists", "covers"]);
 // The audio of each song is kept apart from its details and is written only once. Before, every detail measured later
 // (tempo, mood, volume, melody…) wrote the whole file again, which on a phone low on space ended in lost songs.
@@ -2676,7 +2702,7 @@ async function removeMany(ids, opts = {}){
     if (!opts.remote){ trashFile(t.rec.cloud); tomb("song:" + id); }
   }
   matchIdx = null; if (likes) store.set("liked", [...S.liked]);
-  await delSongs(ids);
+  await dropSaved(ids);
   if (wasCur){ loadAt(0); if (wasPlaying) play(); }
   const m = $("#main"), y = m.scrollTop; if (S.view.type === "list" && !getList.ok(S.view.id)) go({ type: "home" }); else { renderView(); m.scrollTop = y; } renderLib(); paint();
   return ids.length;
@@ -2694,7 +2720,7 @@ async function removeSong(id, opts = {}){
   if (S.liked.delete(id)) store.set("liked", [...S.liked]);
   if (t.url) URL.revokeObjectURL(t.url);
   if (t.album.cover.startsWith("blob:")) URL.revokeObjectURL(t.album.cover);
-  await delSongs([id]);
+  await dropSaved([id]);
   if (wasCur){ loadAt(0); if (wasPlaying) play(); }
   const m = $("#main"), y = m.scrollTop; renderView(); m.scrollTop = y; renderLib(); paint();
   karaForget(id, !!opts.remote);
@@ -4143,6 +4169,22 @@ function tomb(key){ sync.tomb[key] = Date.now(); store.set("tomb", sync.tomb); m
 function trashFile(fileId){ if (fileId && S.acct){ sync.trash.push(fileId); saveSync(); } }
 function scheduleSync(ms){ if (!S.acct) return; clearTimeout(sync.timer); sync.timer = setTimeout(doSync, ms); }
 const AUD = new Map(); // song id -> its audio as it is saved on this device
+/* A small diary of what is saved here. Every time Hum opens it compares the songs it finds with the ones it had: if some
+   are gone and nobody removed them, it says so, says what happened, and leaves the facts in "Tu cuenta" (see lossHTML). */
+const KEPT = new Set(); let keptT = 0, keptOn = false;
+function noteKept(now){
+  if (!keptOn) return; clearTimeout(keptT);
+  const w = () => store.set("kept", { n: KEPT.size, at: Date.now(), v: APP_V });
+  if (now) w(); else keptT = setTimeout(w, 400);
+}
+async function checkKept(recs){
+  const had = store.get("kept", null), n = S.acct ? Math.max(KEPT.size, AUD.size) : KEPT.size, lost = had && had.n > n ? had.n - n : 0;
+  keptOn = true; noteKept(true);
+  let safe = null, use = 0; try { const st = navigator.storage; if (st && st.persisted) safe = await st.persisted(); if (st && st.estimate) use = (await st.estimate()).usage || 0; } catch {}
+  const row = { at: Date.now(), v: APP_V, n, had: had ? had.n : null, safe, app: isStandalone(), mb: Math.round(use / 1e6), list: recs, fresh: FRESH.has("hum-library") ? 1 : FRESH.has("hum-audio") ? 2 : 0 };
+  const log = store.get("keptLog", []); store.set("keptLog", [row, ...(Array.isArray(log) ? log : [])].slice(0, 12));
+  if (lost){ S.loss = { n: lost, had: had.n, since: had.at, all: row.fresh === 1 || !n, safe }; stat("canciones-perdidas", { todas: S.loss.all, protegido: safe === true }); if (S.view.type === "home") paintHomeExtras(); }
+}
 const PUTQ = new Map(); // song id -> the last save on its way: the saves of a song go one after the other
 function inLine(id, fn){
   const run = (PUTQ.get(id) || Promise.resolve()).then(fn);
@@ -4166,8 +4208,9 @@ async function writeAudio(rec){
   const b = rec.blob;
   await audReq("readwrite", s => s.put({ id: rec.id, blob: b }));
   const o = await audReq("readonly", s => s.get(rec.id));
-  if (!o || !(await readable(o.blob, b.size))){ await audReq("readwrite", s => s.delete(rec.id)).catch(() => {}); throw Object.assign(new Error("check"), { name: "check" }); }
-  AUD.set(rec.id, o.blob); if (rec.blob === b) rec.blob = o.blob;
+  // it stays there even if it can not be read right now: the phone may be busy, and the next time Hum opens it is checked again
+  if (!o || !(await readable(o.blob, b.size) || (await new Promise(q => setTimeout(q, 700)), await readable(o.blob, b.size)))) throw Object.assign(new Error("check"), { name: "check" });
+  AUD.set(rec.id, o.blob); KEPT.add(rec.id); noteKept(); if (rec.blob === b) rec.blob = o.blob;
 }
 // Saves a song. If this window doesn't have its audio but the device does (another window of Hum downloaded it, or the
 // list could not be read when the app opened), the saved audio stays and is used here. Only "drop" takes the audio off
@@ -4176,7 +4219,7 @@ function putRec(rec, drop){ return inLine(rec.id, () => putNow(rec, drop)); }
 async function putNow(rec, drop){
   const id = rec.id, put = extra => idbReq("readwrite", s => s.put({ ...rec, blob: null, ...extra }));
   try {
-    if (drop){ AUD.delete(id); await put(); await audReq("readwrite", s => s.delete(id)); return true; }
+    if (drop){ AUD.delete(id); KEPT.delete(id); noteKept(true); await put(); await audReq("readwrite", s => s.delete(id)); return true; }
     let old = null;
     if (!rec.blob && (old = await savedAudio(id)) && !rec.blob){
       if (!old.pic) old.pic = ((await idbReq("readonly", s => s.get(id)).catch(() => null)) || {}).pic || null;
@@ -4194,14 +4237,14 @@ async function putNow(rec, drop){
   } catch (e){ S.saveFailed = true; S.saveErr = e && e.name || "?"; return false; }
 }
 // takes songs off this device
-async function delSongs(ids){
-  await Promise.all(ids.map(id => PUTQ.get(id)).filter(Boolean)).catch(() => {}); ids.forEach(id => AUD.delete(id));
+async function dropSaved(ids){
+  await Promise.all(ids.map(id => PUTQ.get(id)).filter(Boolean)).catch(() => {}); ids.forEach(id => { AUD.delete(id); KEPT.delete(id); }); noteKept(true);
   await idbReq("readwrite", s => { ids.forEach(id => s.delete(id)); return null; }).catch(() => {});
   await audReq("readwrite", s => { ids.forEach(id => s.delete(id)); return null; }).catch(() => {});
 }
 // this song's audio was already on the device
 function haveAudio(rec, old){
-  rec.blob = old.blob; const t = BYID[rec.id], pic = !rec.pic && !rec.picBad && old.pic;
+  rec.blob = old.blob; KEPT.add(rec.id); noteKept(); const t = BYID[rec.id], pic = !rec.pic && !rec.picBad && old.pic;
   if (pic){ if (t && t.user) setPic(t, pic); else rec.pic = pic; }
   document.querySelectorAll(`.row[data-row="${rec.id}"]`).forEach(r => r.classList.remove("cloud-only"));
 }
@@ -4220,14 +4263,21 @@ async function healSong(t){
   if (t.url){ URL.revokeObjectURL(t.url); t.url = null; } t.retried = false; t.failSrc = "";
   const o = await savedAudio(rec.id); if (o){ rec.blob = o.blob; return true; }
   if (!rec.cloud) return true;
-  rec.blob = null; t.temp = false; await putRec(rec, true); xfer.failed.delete(rec.id);
+  // only in this visit: what is saved is never erased because of a failed read (the phone may just be busy). If it is
+  // really damaged, the new download replaces it; if not, it is found again (see moveFile).
+  rec.blob = null; t.temp = false; xfer.failed.delete(rec.id);
   document.querySelectorAll(`.row[data-row="${rec.id}"]`).forEach(q => q.classList.add("cloud-only"));
   return true;
 }
 // once per visit, quietly: the songs that say "on this device" really are
 async function checkSaved(){
   let bad = 0;
-  for (const id of USER.slice()){ const t = BYID[id]; if (t && t.rec.blob && t !== cur() && t.rec.cloud && await healSong(t) && !t.rec.blob) bad++; }
+  for (const id of USER.slice()){
+    if (document.hidden) break; // the phone may close the files of an app that is not on screen
+    const t = BYID[id]; if (!t || !t.rec.blob || t === cur() || !t.rec.cloud || await readable(t.rec.blob)) continue;
+    await new Promise(q => setTimeout(q, 1500)); // a second look before believing it
+    if (!document.hidden && await healSong(t) && !t.rec.blob) bad++;
+  }
   if (bad){ paintAcct(); runTransfers(); }
 }
 // --- Google sign-in (Google's own sign-in window; the Windows app does it through the system browser)
@@ -4397,6 +4447,7 @@ async function doSync(){
   sync.busy = true; clearTimeout(sync.timer); xfer.failed.clear(); paintAcct();
   let changed = false;
   try {
+    await rightAccount();
     await ensureLib();
     await flushTrash();
     const started = Date.now(), keys = Object.keys(sync.dirty);
@@ -4419,10 +4470,13 @@ async function doSync(){
     // once per session: files this account can't open (left there by another account) are uploaded again from here
     if (sync.checked !== email){
       sync.checked = email;
-      const mine = await listSongFiles();
+      const mine = await listSongFiles(), byHum = new Map([...mine].filter(x => x[1]).map(([f, h]) => [h, f])); let asked = 0;
       for (const [k, r] of Object.entries(R)){
-        if (!k.startsWith("song:") || r.deleted || !r.f || mine.has(r.f)) continue;
-        r.f = null; push = true;
+        if (!k.startsWith("song:") || r.deleted) continue;
+        if (!r.f){ const f = byHum.get(k.slice(5)); if (f){ r.f = f; push = true; } continue; } // it is in your Drive, but the list had lost its place
+        if (mine.has(r.f)) continue;
+        if (++asked > 40 || !(await fileGone(r.f))) continue; // ask for that one file before believing it is gone
+        r.f = byHum.get(k.slice(5)) || null; push = true; if (r.f) continue;
         const t = BYID[k.slice(5)]; if (t && t.user && t.rec.blob){ t.rec.cloud = null; putRec(t.rec); }
       }
     }
@@ -4753,12 +4807,25 @@ async function signOut(){
 }
 // every audio file Hum keeps in this account's Drive
 async function listSongFiles(){
-  const ids = new Set(); let page = "";
+  const ids = new Map(); let page = "";
   do {
-    const r = await (await gfetch(`${DRIVE}/files?spaces=drive&pageSize=1000&fields=nextPageToken,files(id)&q=${encodeURIComponent("appProperties has { key='hum' and value='song' } and trashed=false")}${page ? "&pageToken=" + encodeURIComponent(page) : ""}`)).json();
-    (r.files || []).forEach(f => ids.add(f.id)); page = r.nextPageToken || "";
+    const r = await (await gfetch(`${DRIVE}/files?spaces=drive&pageSize=1000&fields=nextPageToken,files(id,appProperties)&q=${encodeURIComponent("appProperties has { key='hum' and value='song' } and trashed=false")}${page ? "&pageToken=" + encodeURIComponent(page) : ""}`)).json();
+    (r.files || []).forEach(f => ids.set(f.id, f.appProperties && f.appProperties.humId || "")); page = r.nextPageToken || "";
   } while (page);
   return ids;
+}
+async function fileGone(id){
+  try { const j = await (await gfetch(`${DRIVE}/files/${id}?fields=id,trashed`)).json(); return j.trashed === true; }
+  catch (e){ if (e.code === "not_found") return true; throw e; }
+}
+// Google lets you pick any account when it asks again: with a different one, your music would look lost
+async function rightAccount(){
+  if (sync.who === S.gtok.t) return;
+  let mail = ""; try { mail = ((await (await gfetch(`${DRIVE}/about?fields=user(emailAddress)`)).json()).user || {}).emailAddress || ""; } catch (e){ if (e.code === "need_auth" || e.code === "offline" || e.code === "unreachable") throw e; }
+  if (mail && S.acct.email && mail.toLowerCase() !== S.acct.email.toLowerCase()){
+    S.gtok = null; store.set("gtok", null); toast(`Elegiste otra cuenta de Google. Vuelve a conectar con ${S.acct.email}.`); throw fail("need_auth");
+  }
+  sync.who = S.gtok && S.gtok.t;
 }
 // the same file added twice (same name and size, e.g. from two devices): keep one, move likes and playlists to it
 async function dedupe(R){
@@ -4825,12 +4892,37 @@ function fullHome(){
   return `<button type="button" class="hx" data-act="acct"><span class="hx-ic">${ic("cloud")}</span><span><b>Tu dispositivo está lleno</b><small>${n === 1 ? "Falta 1 canción por guardar aquí" : `Faltan ${n} canciones por guardar aquí`}${missSize()}</small></span></button>`;
 }
 function safeHome(){
-  if (desk || S.safe !== false || isStandalone() || !USER.some(id => BYID[id] && BYID[id].rec.blob)) return "";
+  if (desk || S.safe !== false || !USER.some(id => BYID[id] && BYID[id].rec.blob)) return "";
+  if (isStandalone()) return `<button type="button" class="hx" data-act="keep-safe"><span class="hx-ic">${ic("check")}</span><span><b>Protege tus canciones</b><small>Pide a tu teléfono que no las borre</small></span></button>`;
   return `<button type="button" class="hx" data-act="install"><span class="hx-ic">${ic("install")}</span><span><b>Protege tus canciones</b><small>Instala Hum para que no se borren</small></span></button>`;
 }
+// asks the phone to protect what Hum saves. Chrome decides by itself: installing Hum or allowing its notices are what it looks at
+async function askSafe(){
+  await keepSafe();
+  if (!S.safe && "Notification" in window && Notification.permission === "default"){ try { await Notification.requestPermission(); } catch {} await keepSafe(); }
+  toast(S.safe ? "Listo: tu teléfono ya no borrará por su cuenta las canciones guardadas en Hum." : isStandalone() ? "Tu navegador no quiso proteger las canciones. Deja al menos 3 GB libres en el teléfono para que no las borre." : "Tu navegador no quiso protegerlas todavía. Instala Hum en este dispositivo y vuelve a intentarlo.");
+  if ($("#acctDlg").open) renderAcct(); if (S.view.type === "home") paintHomeExtras();
+}
+// some saved songs are gone and you did not remove them
+function lossHome(){
+  const L = S.loss; if (!L) return "";
+  return `<button type="button" class="hx" data-act="acct"><span class="hx-ic">${ic("cloud")}</span><span><b>${L.n === 1 ? "Falta 1 canción que ya estaba guardada" : `Faltan ${L.n} canciones que ya estaban guardadas`}</b><small>Toca para ver qué pasó</small></span></button>`;
+}
+function lossHTML(){
+  const L = S.loss; if (!L) return "";
+  return `<div class="keep-ask" role="alert"><p><b>${L.n === 1 ? "Falta 1 canción" : `Faltan ${L.n} canciones`} de las ${L.had} que estaban guardadas aquí.</b> ${L.all ? "El navegador borró todo lo que Hum tenía guardado en este equipo. Suele pasar cuando queda poco espacio libre." : "No las quitaste tú: al abrir Hum ya no estaban en este equipo."} ${S.acct ? "Siguen en tu Drive y se bajan otra vez." : "Si las tienes en otro lado, añádelas de nuevo."}</p>${L.safe === false ? `<button type="button" class="add-top" data-act="keep-safe">Proteger mis canciones</button>` : ""}<button type="button" class="pill" data-act="loss-ok">Entendido</button></div>`;
+}
+// the facts, for when something goes wrong: a screenshot of this is enough to know what happened
+function keptHTML(){
+  const log = store.get("keptLog", []); if (desk || !Array.isArray(log) || !log.length) return "";
+  const d = at => new Date(at).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return `<details class="kept"><summary>Revisión de lo guardado aquí</summary><p>${S.safe === true ? "Tu navegador protege las canciones guardadas." : S.safe === false ? "Tu navegador no protege las canciones guardadas." : "Aún no se sabe si tu navegador protege las canciones guardadas."} <span>Hum ${esc(APP_V)}</span></p>
+    <ul data-notr>${log.slice(0, 6).map(r => `<li>${esc(d(r.at))} · ${+r.n || 0}${r.had != null ? " / " + (+r.had || 0) : ""} · ${+r.mb || 0} MB · ${esc(r.v)}${r.fresh ? " · N" + (+r.fresh) : ""}${r.safe === false ? " · SP" : ""}</li>`).join("")}</ul>
+    <p>Cada línea es una vez que abriste Hum: canciones encontradas / las que había antes, y lo que ocupan.</p></details>`;
+}
 function safeNote(here){
-  if (desk || !here || S.safe !== false) return "";
-  return `<p class="mix-note">${isStandalone() ? "Este dispositivo podría borrar las canciones guardadas si pasas mucho tiempo sin abrir Hum o si le falta espacio. Siguen a salvo en tu Drive."
+  if (desk || !here || S.safe !== false || (S.loss && S.loss.safe === false)) return "";
+  return `<p class="acct-st" style="display:block"><button type="button" class="add-top" style="margin:0" data-act="keep-safe">Proteger mis canciones</button></p>` + `<p class="mix-note">${isStandalone() ? "Este dispositivo podría borrar las canciones guardadas si pasas mucho tiempo sin abrir Hum o si le falta espacio. Siguen a salvo en tu Drive."
     : isIOS ? "Safari puede borrar las canciones guardadas si pasas varios días sin abrir Hum. Para evitarlo, toca Compartir y «Añadir a pantalla de inicio», y ábrelo siempre desde ahí."
     : "El navegador puede borrar las canciones guardadas si pasas mucho tiempo sin abrir Hum o si falta espacio. Para evitarlo, instala Hum en este dispositivo."}</p>`;
 }
@@ -4896,7 +4988,8 @@ function renderAcct(){
     <div class="spk-grid" role="group" aria-label="Dónde se guarda tu música en este equipo">${[["device", "En este equipo", "Todas tus canciones se guardan aquí y suenan sin internet."], ["drive", "Solo en tu Drive", "Ahorra espacio: cada canción se baja al ponerla y aquí se quedan las últimas 25. Necesitas internet."]]
       .map(([k, n, d]) => `<button type="button" class="spk${keepMode() === k ? " on" : ""}" data-keep="${k}" aria-pressed="${keepMode() === k}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>
     ${S.keepAsk ? `<div class="keep-ask" id="keepAsk" role="alert"><p>${S.keepAsk === 1 ? "Se quitará 1 canción de este equipo." : `Se quitarán ${S.keepAsk} canciones de este equipo.`} Siguen en tu Drive, pero tendrás que bajarlas otra vez para oírlas sin internet.</p><button type="button" class="pill danger" data-act="keep-yes">Quitar</button><button type="button" class="add-top" data-act="keep-no">Dejarlas aquí</button></div>` : ""}
-    ${safeNote(here)}
+    ${S.outAsk ? `<div class="keep-ask" id="outAsk" role="alert"><p>Si cierras sesión, ${S.outAsk === 1 ? "se quitará 1 canción" : `se quitarán ${S.outAsk} canciones`} de este equipo y habrá que bajarlas otra vez. Para seguir usando Hum no hace falta cerrar sesión.</p><button type="button" class="pill danger" data-act="acct-out">Cerrar sesión de todos modos</button><button type="button" class="add-top" data-act="out-no">Seguir con mi cuenta</button></div>` : ""}
+    ${lossHTML()}${safeNote(here)}${keptHTML()}
     <p class="mix-note">Lo que añadas, quites o cambies aquí aparece en tus otros dispositivos al abrir Hum con esta cuenta de Google. Cada cuenta tiene su propia música: si cierras sesión, la de esta cuenta se quita de este dispositivo y sigue en tu Drive.</p>
     <div class="dlg-act"><button type="button" class="pill danger" data-act="acct-out">Cerrar sesión</button>
       ${need ? `<button type="button" class="add-top" data-act="acct-reconnect">${ic("sync")}<span>Reconectar</span></button>` : `<button type="button" class="pill" data-act="acct-sync">${ic("sync")}Sincronizar ahora</button>`}
@@ -4906,7 +4999,7 @@ async function loadMe(){
   try { const j = await (await gfetch(`${DRIVE}/about?fields=storageQuota`)).json(); S.acctMe = { used: +j.storageQuota.usage || 0, limit: +j.storageQuota.limit || 0 }; if ($("#acctDlg").open) renderAcct(); } catch {}
 }
 function openAcct(){
-  S.keepAsk = 0;
+  S.keepAsk = S.outAsk = 0;
   if (S.drawer){ S.drawer = false; applySide(); }
   loadGsi().catch(() => {});
   renderAcct(); if (!$("#acctDlg").open) $("#acctDlg").showModal();
@@ -5892,7 +5985,7 @@ async function wrapImage(){
     const im = d.top[0].t ? await img(cover(d.top[0].t)) : null;
     if (im){ x.save(); x.beginPath(); x.roundRect ? x.roundRect(80, 520, 420, 420, 28) : x.rect(80, 520, 420, 420); x.clip(); x.drawImage(im, 80, 520, 420, 420); x.restore(); }
     x.fillStyle = "rgba(255,255,255,.7)"; x.font = font(600, 36); x.fillText("Mi canción del mes", 540, 600);
-    x.fillStyle = "#fff"; x.font = font(800, 58); wrapText(x, d.top[0].title, 540, 680, 470, 66, 3);
+    x.fillStyle = "#fff"; x.font = font(800, 58); wrapDraw(x, d.top[0].title, 540, 680, 470, 66, 3);
     x.fillStyle = "rgba(255,255,255,.75)"; x.font = font(500, 38); x.fillText(d.top[0].artist.slice(0, 26), 540, 900);
   }
   let y = 1060; x.font = font(700, 46);
@@ -5902,7 +5995,7 @@ async function wrapImage(){
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 function clip(x, s, w){ s = String(s || ""); if (x.measureText(s).width <= w) return s; while (s.length > 1 && x.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
-function wrapText(x, s, X, Y, w, lh, max){ const words = String(s).split(" "); let line = "", n = 0; for (const wd of words){ const tl = line ? line + " " + wd : wd; if (x.measureText(tl).width > w && line){ x.fillText(line, X, Y + n * lh); line = wd; if (++n >= max - 1){ x.fillText(clip(x, words.slice(words.indexOf(wd)).join(" "), w), X, Y + n * lh); return; } } else line = tl; } x.fillText(line, X, Y + n * lh); }
+function wrapDraw(x, s, X, Y, w, lh, max){ const words = String(s).split(" "); let line = "", n = 0; for (const wd of words){ const tl = line ? line + " " + wd : wd; if (x.measureText(tl).width > w && line){ x.fillText(line, X, Y + n * lh); line = wd; if (++n >= max - 1){ x.fillText(clip(x, words.slice(words.indexOf(wd)).join(" "), w), X, Y + n * lh); return; } } else line = tl; } x.fillText(line, X, Y + n * lh); }
 async function shareWrapped(){
   const blob = await wrapImage(); if (!blob) return;
   const file = new File([blob], `hum-${wrapKey}.png`, { type: "image/png" });
@@ -5940,7 +6033,7 @@ function homeExtras(){
   const mem = memoryPick();
   return `<div class="home-x" id="homeX">
     ${mem ? `<button type="button" class="hx hx-mem" data-act="memory-play"><span class="hx-ic">${ic("history")}</span><span><b>${esc(mem.label)} escuchabas «${esc(mem.title)}»</b><small>${mem.artist ? esc(mem.artist) + " · " : ""}Toca para escucharla otra vez</small></span></button>` : ""}
-    ${fullHome()}${safeHome()}${podHome()}
+    ${lossHome()}${fullHome()}${safeHome()}${podHome()}
     <button type="button" class="hx" data-act="wx-play"><span class="hx-ic">${ic("sun")}</span><span><b id="hxWx">${W.now ? `${W.now.temp}° · ${WX(W.now.code)[0]}` : "Música para tu clima"}</b><small>${W.now ? "Toca y te pongo algo para este tiempo" : "Hum mira el tiempo que hace y elige el ánimo"}</small></span></button>
     <button type="button" class="hx" data-act="logros"><span class="hx-ic">🔥</span><span><b>${logStreak() ? `Racha de ${logStreak()} ${logStreak() === 1 ? "día" : "días"}` : "Empieza tu racha"}</b><small>${logWeekDone()} de 3 retos de la semana · ${Object.keys(LG.medals).length} medallas</small></span></button>
     <button type="button" class="hx" data-act="wrap"><span class="hx-ic">${ic("insights")}</span><span><b>Tu ${esc(monthName(monthKey()))} en música</b><small>${d ? `${hrs(d.secs)} escuchados${d.top[0] ? " · " + esc(d.top[0].title) : ""}` : "Tu resumen del mes, para compartir"}</small></span></button>
@@ -7274,14 +7367,14 @@ function renderView(){
     const q = S.query.trim().toLowerCase();
     if (!q){
       v.innerHTML = `<h2 class="shelf-h" style="margin-top:12px">Explora tu biblioteca</h2>
-        <p style="color:var(--muted);margin:0 0 6px">Busca entre tus ${demoTracks().length + USER.length} canciones.</p>
+        <p style="color:var(--muted);margin:0 0 6px">Busca entre tus ${demoTracks().length + USER.length} canciones o encuentra nuevas en internet.</p>
         <div class="shelf">${(demoOff() ? [] : ALBUMS).map(a => card(a.id)).join("")}</div>`;
     } else {
       S.searchList = [...USER.map(id => BYID[id]), ...demoTracks()].filter(t => (t.title + " " + t.artist + " " + t.album.title).toLowerCase().includes(q)).map(t => t.id);
       const als = (demoOff() ? [] : ALBUMS).filter(a => (a.title + " " + a.artist).toLowerCase().includes(q));
-      v.innerHTML = (S.searchList.length ? `<h2 class="shelf-h" style="margin-top:12px">Canciones</h2>${rows(S.searchList, "search")}` : "")
+      v.innerHTML = (S.searchList.length ? `<h2 class="shelf-h" style="margin-top:12px">En tu música</h2>${rows(S.searchList, "search")}` : "")
         + (als.length ? `<h2 class="shelf-h">Álbumes</h2><div class="shelf">${als.map(a => card(a.id)).join("")}</div>` : "")
-        + (!S.searchList.length && !als.length ? `<div class="empty"><b>Sin resultados para “${esc(S.query.trim())}”</b>Revisa la ortografía o prueba con un artista, como Juno Atlas.</div>` : "");
+        + (!S.searchList.length && !als.length ? `<p class="note" style="margin:14px 0 0">No tienes ninguna canción con ese nombre.</p>` : "") + `<div id="netBox">${netHTML()}</div>`;
     }
   }
   v.querySelectorAll("[data-like]").forEach(likeBtn);
@@ -9863,7 +9956,10 @@ document.addEventListener("click", e => {
     if (a === "acct-close") $("#acctDlg").close();
     if (a === "acct-google") signIn();
     if (a === "acct-reconnect") reconnect();
-    if (a === "acct-out") signOut();
+    if (a === "acct-out"){ const n = USER.filter(id => BYID[id].rec.blob && !BYID[id].temp).length; if (n && !S.outAsk){ S.outAsk = n; S.keepAsk = 0; renderAcct(); const y = $("#outAsk"); if (y) y.scrollIntoView({ block: "nearest" }); return; } S.outAsk = 0; signOut(); return; }
+    if (a === "out-no"){ S.outAsk = 0; renderAcct(); return; }
+    if (a === "keep-safe"){ askSafe(); return; }
+    if (a === "loss-ok"){ S.loss = null; renderAcct(); if (S.view.type === "home") paintHomeExtras(); return; }
     if (a === "keep-yes"){ setKeep("drive", true); return; }
     if (a === "keep-no"){ S.keepAsk = 0; renderAcct(); return; }
     if (a === "acct-sync"){ xfer.failed.clear(); xfer.full = false; doSync(); }
@@ -9944,6 +10040,7 @@ seek.addEventListener("change", () => { const t = cur(); loadAt(seek.value / 100
 $("#plForm").addEventListener("submit", submitPl);
 $("#pickQ").addEventListener("input", renderPick);
 $("#q").addEventListener("input", e => { S.query = e.target.value; if (S.view.type !== "search") go({ type: "search" }); else renderView(); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && S.query.trim()){ e.preventDefault(); $("#q").blur(); if (S.view.type !== "search") go({ type: "search" }); netSearch(S.query); } });
 $("#q").addEventListener("focus", () => { if (S.view.type !== "search") go({ type: "search" }); });
 $("#fileIn").addEventListener("change", e => { const f = e.target.files; if (f && f.length) addFiles(f, S.pickFor); S.pickFor = null; e.target.value = ""; });
 $("#impForm").addEventListener("submit", submitImport);
@@ -10391,9 +10488,9 @@ const podDate = at => at ? new Date(at).toLocaleDateString(I18N.on ? "en" : "es-
 function podRow(e, withShow){
   const p = PC.pos[e.id], on = S.podOn && PC.ep && PC.ep.id === e.id, dur = (p && p.d) || e.dur;
   const left = p && p.done ? "Escuchado" : p && p.p > 20 && dur ? `Quedan ${podLong(dur - p.p)}` : dur ? podLong(dur) : "";
-  return `<button type="button" class="pod-ep${on ? " on" : ""}" data-pod-ep="${e.id}"><img src="${esc(e.art)}" alt="" loading="lazy" width="52" height="52">
+  return `<div class="pod-r"><button type="button" class="pod-ep${on ? " on" : ""}" data-pod-ep="${e.id}"><img src="${esc(podArt(e))}" alt="" loading="lazy" width="52" height="52">
     <span><b data-notr>${esc(e.t)}</b><small>${[withShow ? `<span data-notr>${esc(e.show)}</span>` : `<span data-notr>${esc(podDate(e.at))}</span>`, left && `<span>${left}</span>`, e.vid && "<span>Video</span>"].filter(Boolean).join(" · ")}</small>${p && !p.done && p.p > 20 && dur ? `<i class="pr" style="--p:${Math.round(clamp(p.p / dur, 0, 1) * 100)}%"></i>` : ""}</span>
-    <span class="pi">${ic(on && !podEl.paused ? "pause" : "play")}</span></button>`;
+    <span class="pi">${ic(on && !podEl.paused ? "pause" : "play")}</span></button>${podDlBtn(e)}</div>`;
 }
 const podCard = s => `<button type="button" class="card pod-card" data-pod-show="${s.id}"><img src="${esc(s.art)}" alt="" loading="lazy"><b data-notr>${esc(s.t)}</b><small data-notr>${esc(s.by)}</small></button>`;
 const POD_TOPICS = ["Noticias", "Comedia", "Historia", "Crimen real", "Tecnología", "Negocios", "Deportes", "Salud"];
@@ -10401,9 +10498,10 @@ function podBody(){
   const subs = Object.values(PC.subs).sort((a, b) => (b.u || 0) - (a.u || 0)), hist = PC.hist.filter(e => !(PC.pos[e.id] && PC.pos[e.id].done)).slice(0, 5);
   const res = PC.busy ? `<p class="note" role="status">Buscando podcasts…</p>` : PC.err ? `<div class="empty"><b>Sin conexión con los podcasts</b>${esc(PC.err)}</div>`
     : PC.res ? (PC.res.length ? `<h2 class="shelf-h">Resultados</h2><div class="shelf">${PC.res.map(podCard).join("")}</div>` : `<div class="empty"><b>No encontré ese podcast</b>Prueba con otro nombre o con el de quien lo conduce.</div>`) : "";
-  return res + (hist.length ? `<h2 class="shelf-h">Seguir escuchando</h2><div class="pod-list">${hist.map(e => podRow(e, true)).join("")}</div>` : "")
+  const kept = Object.values(PD.list).sort((a, b) => b.when - a.when), size = kept.reduce((n, e) => n + (e.size || 0), 0), saved = kept.length ? `<h2 class="shelf-h">Descargados<span class="pod-sum">${kept.length === 1 ? "1 episodio" : `${kept.length} episodios`}${size > 1e6 ? " · " + bytes(size) : ""}</span></h2><div class="pod-list">${kept.map(e => podRow(e, true)).join("")}</div>` : "";
+  return (PC.err ? saved + res : res + saved) + (hist.length ? `<h2 class="shelf-h">Seguir escuchando</h2><div class="pod-list">${hist.map(e => podRow(e, true)).join("")}</div>` : "")
     + (subs.length ? `<h2 class="shelf-h">Los que sigues</h2><div class="shelf">${subs.map(podCard).join("")}</div>` : "")
-    + (!res && !hist.length && !subs.length ? `<div class="empty"><b>Busca tu primer podcast</b>Escribe su nombre o toca un tema. Los que sigas aparecerán aquí.</div>` : "");
+    + (!res && !hist.length && !subs.length && !kept.length ? `<div class="empty"><b>Busca tu primer podcast</b>Escribe su nombre o toca un tema. Los que sigas aparecerán aquí.</div>` : "");
 }
 const podView = () => `<h1 class="greet">Podcasts</h1>
   <form class="pod-form" id="podForm"><label class="search" for="podQ">${ic("search")}<input id="podQ" type="search" placeholder="Busca un podcast" value="${esc(PC.q)}" autocomplete="off"></label><button class="add-top">Buscar</button></form>
@@ -10421,11 +10519,12 @@ function paintPod(){ // only the part that changed, so the search box keeps what
   if (S.view.type === "pod"){ const b = $("#podBody"); if (b) b.innerHTML = podBody(); document.querySelectorAll("[data-pod-topic]").forEach(c => { const on = c.dataset.podTopic === PC.q; c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); }); }
   else if (S.view.type === "podshow"){ const m = $("#main"), y = m.scrollTop; renderView(); m.scrollTop = y; }
   else if (S.view.type === "home") paintHomeExtras();
+  else if (S.view.type === "search") paintNet();
   if (f){ const el = document.querySelector(`#view [data-pod-ep="${f}"]`); if (el) el.focus({ preventScroll: true }); }
 }
-const podFind = id => { for (const k in PC.eps){ const e = PC.eps[k].list.find(x => x.id === id); if (e) return e; } return PC.hist.find(x => x.id === id) || null; };
+const podFind = id => { for (const k in PC.eps){ const e = PC.eps[k].list.find(x => x.id === id); if (e) return e; } return PC.hist.find(x => x.id === id) || PD.list[id] || null; };
 function podSave(done){
-  const e = PC.ep; if (!e || !(podEl.currentTime > 0 || done)) return;
+  const e = PC.ep; if (!e || e.net || !(podEl.currentTime > 0 || done)) return;
   const d = isFinite(podEl.duration) ? podEl.duration : e.dur || 0;
   PC.pos[e.id] = { p: done ? 0 : Math.round(podEl.currentTime), d: Math.round(d), at: Date.now(), done: !!done || (d > 60 && d - podEl.currentTime < 20) };
   const k = Object.keys(PC.pos); if (k.length > 400) k.sort((a, b) => PC.pos[a].at - PC.pos[b].at).slice(0, k.length - 400).forEach(x => delete PC.pos[x]);
@@ -10436,10 +10535,12 @@ function podOpen(e){
   if (S.podOn && PC.ep && PC.ep.id === e.id){ podToggle(); return; }
   if (PC.ep) podSave();
   if (S.playing || !audio.paused) pause();
-  PC.ep = e; S.podOn = true;
-  const { d, ...lite } = e; PC.hist = [lite, ...PC.hist.filter(x => x.id !== e.id)].slice(0, 20); store.set("podHist", PC.hist);
-  const p = PC.pos[e.id]; PC.from = p && !p.done && p.p > 5 ? Math.max(0, p.p - 3) : 0;
-  podEl.src = e.url; podRate(PC.rate); podVol(); podPlay(); stat("podcast");
+  PC.ep = e; S.podOn = true; PC.again = false;
+  if (!e.net){ const { d, size, raw, when, ...lite } = e; PC.hist = [lite, ...PC.hist.filter(x => x.id !== e.id)].slice(0, 20); store.set("podHist", PC.hist); }
+  const p = e.net ? null : PC.pos[e.id]; PC.from = p && !p.done && p.p > 5 ? Math.max(0, p.p - 3) : 0;
+  const start = u => { if (PC.ep !== e) return; podEl.src = u; podRate(PC.rate); podVol(); podPlay(); };
+  if (PD.list[e.id]){ podEl.pause(); podSaved(e).then(start); } else start(e.url);
+  stat(e.net ? "cancion-internet" : "podcast");
   podMeta(); podPaint(); paintPod(); if (e.vid) openPodFp();
 }
 function podPlay(){
@@ -10450,7 +10551,7 @@ function podPlay(){
 function podPause(){ if (!podEl.paused) podEl.pause(); }
 function podToggle(){ podEl.paused ? podPlay() : podPause(); }
 function podJump(s){ const d = isFinite(podEl.duration) ? podEl.duration : 1e6; podEl.currentTime = clamp(podEl.currentTime + s, 0, d); podPaint(); }
-function podRate(r){ PC.rate = r; store.set("podRate", r); podEl.defaultPlaybackRate = podEl.playbackRate = r; document.querySelectorAll("[data-act=pod-rate]").forEach(b => { b.textContent = r + "×"; }); }
+function podRate(r){ PC.rate = r; store.set("podRate", r); podEl.defaultPlaybackRate = podEl.playbackRate = PC.ep && PC.ep.net ? 1 : r; document.querySelectorAll("[data-act=pod-rate]").forEach(b => { b.textContent = r + "×"; }); }
 function podVol(){ podEl.volume = S.muted ? 0 : clamp(S.vol * S.vol, 0, 1); }
 // back to your music: the podcast stops where it is and the song's controls return
 function podLeave(){ if (!S.podOn) return; podSave(); S.podOn = false; podPause(); closePodFp(); msFor = null; $("#app").classList.remove("pod-on"); paint(); paintPod(); }
@@ -10458,15 +10559,19 @@ function openPodFp(){ if (!PC.ep) return; if (S.drawer){ S.drawer = false; apply
 function closePodFp(){ $("#podFp").hidden = true; $("#podStage").classList.remove("vid-full"); }
 function podMeta(){
   if (!MS || !PC.ep) return; const e = PC.ep;
-  try { MS.metadata = new MediaMetadata({ title: e.t, artist: e.show, album: "Podcast", artwork: e.art ? [{ src: e.art, sizes: "600x600", type: "image/jpeg" }] : [] }); } catch {}
+  try { MS.metadata = new MediaMetadata({ title: e.t, artist: e.show, album: e.net ? "" : "Podcast", artwork: e.art ? [{ src: e.art, sizes: "600x600", type: "image/jpeg" }] : [] }); } catch {}
 }
 function podPaint(){
   const e = PC.ep; if (!e) return; const on = !podEl.paused, d = isFinite(podEl.duration) && podEl.duration > 0 ? podEl.duration : e.dur, c = podEl.currentTime || PC.from || 0;
   $("#app").classList.toggle("pod-on", !!S.podOn);
   const set = (id, k, v) => { const el = $(id); if (el[k] !== v) el[k] = v; };
   set("#pbTitle", "textContent", e.t); set("#pbShow", "textContent", e.show); set("#podT", "textContent", e.t); set("#podS", "textContent", e.show);
-  if ($("#pbArt").getAttribute("src") !== e.art){ $("#pbArt").src = $("#podArt").src = e.art; $("#podBg").style.backgroundImage = `url("${e.art.replace(/["\\]/g, "")}")`; }
-  $("#podFp").classList.toggle("pod-vid", !!e.vid || podEl.videoWidth > 0); $("#podMv").hidden = !!e.vid || podEl.videoWidth > 0;
+  const pic = podArt(e);
+  if ($("#pbArt").getAttribute("src") !== pic){ $("#pbArt").src = $("#podArt").src = pic; $("#podBg").style.backgroundImage = `url("${pic.replace(/["\\]/g, "")}")`; }
+  $("#app").classList.toggle("pod-net", !!e.net); $("#podFp").classList.toggle("pod-net", !!e.net);
+  set("#podKind", "textContent", !e.net ? "Podcast" : e.net === "demo" ? "Muestra de 30 segundos" : "Canción de internet");
+  if (podPaint.id !== e.id){ podPaint.id = e.id; $("#podNet").innerHTML = e.net ? netLinks(e) : ""; } podDlPaint(e);
+  $("#podFp").classList.toggle("pod-vid", !!e.vid || podEl.videoWidth > 0); $("#podMv").hidden = !!e.net || !!e.vid || podEl.videoWidth > 0;
   const full = podFind(e.id), txt = str((full && full.d) || e.d || "", 4000).trim(); set("#podD", "textContent", txt); $("#podD").hidden = !txt;
   if (podPaint.on !== on){ podPaint.on = on; ["#pbPP", "#podPP"].forEach(s => { $(s).innerHTML = ic(on ? "pause" : "play"); $(s).setAttribute("aria-label", on ? "Pausar" : "Reproducir"); }); }
   if (!PC.seek) ["#pbSeek", "#podSeek"].forEach(s => { const r = $(s), v = d ? clamp(c / d, 0, 1) : 0; r.value = v * 1000; r.style.setProperty("--pct", v * 100 + "%"); });
@@ -10474,11 +10579,13 @@ function podPaint(){
   if (MS && S.podOn){ try { MS.playbackState = on ? "playing" : "paused"; if (d > 0) MS.setPositionState({ duration: d, playbackRate: podEl.playbackRate || 1, position: clamp(c, 0, d) }); } catch {} }
 }
 { let saved = 0;
-  podEl.addEventListener("loadedmetadata", () => { if (PC.from){ podEl.currentTime = PC.from; PC.from = 0; } podEl.playbackRate = PC.rate; podPaint(); });
+  podEl.addEventListener("loadedmetadata", () => { if (PC.from){ podEl.currentTime = PC.from; PC.from = 0; } podEl.playbackRate = PC.ep && PC.ep.net ? 1 : PC.rate; podPaint(); });
   podEl.addEventListener("timeupdate", () => { if (podEl.paused && !podEl.seeking) return; podPaint(); if (Date.now() - saved > 5000){ saved = Date.now(); podSave(); } });
   ["play", "pause"].forEach(k => podEl.addEventListener(k, () => { if (k === "pause" && !podEl.ended) podSave(); podPaint(); paintPod(); }));
-  podEl.addEventListener("ended", () => { podSave(true); if (S.sleep.stopAtEnd) clearSleep(); podPaint(); paintPod(); });
-  podEl.addEventListener("error", () => { if (!podEl.getAttribute("src") || !S.podOn) return; toast(navigator.onLine ? "Este episodio no se pudo abrir. Puede que el podcast lo haya quitado." : "Necesitas internet para escuchar este episodio."); podPaint(); });
+  podEl.addEventListener("ended", () => { podSave(true); const stop = S.sleep.stopAtEnd; if (stop) clearSleep(); podPaint(); paintPod(); if (!stop) netNext(); });
+  podEl.addEventListener("error", () => { if (!podEl.getAttribute("src") || !S.podOn) return;
+    const e = PC.ep; if (e && PD.list[e.id] && !PC.again){ PC.again = true; podLost(e.id); if (navigator.onLine){ podEl.src = e.url; podPlay(); return; } }
+    toast(e && e.net ? (navigator.onLine ? "Esta canción no se pudo abrir. Prueba con otra." : "Necesitas internet para escuchar esta canción.") : navigator.onLine ? "Este episodio no se pudo abrir. Puede que el podcast lo haya quitado." : "Necesitas internet para escuchar este episodio."); podPaint(); });
   podEl.addEventListener("click", podToggle);
   window.addEventListener("pagehide", () => { if (S.podOn) podSave(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && S.podOn) podSave(); });
@@ -10486,6 +10593,182 @@ function podPaint(){
     r.addEventListener("input", () => { PC.seek = true; r.style.setProperty("--pct", r.value / 10 + "%"); $("#pbCur").textContent = $("#podCur").textContent = podTime(at()); });
     r.addEventListener("change", () => { PC.seek = false; if (isFinite(podEl.duration)) podEl.currentTime = at(); podSave(); podPaint(); }); });
 }
+/* ---------- episodes kept on this device ----------
+   Each episode is saved whole in its own store ("hum-pods"), one at a time. Many podcast servers let the page read the
+   file: then there is a percentage and its size is known. The others only let it be played: those are saved as they come
+   and are played through sw.js. An episode counts as downloaded only after it has been opened from here. */
+const PD = { list: store.get("podSaved", {}) || {}, q: [], now: null, arm: "", armT: 0, art: new Map(), url: "" };
+const podBox = () => caches.open("hum-pods"), podKey = id => "https://hum.local/podcast/" + encodeURIComponent(id);
+const podArt = e => PD.art.get(e.id) || e.art || FB;
+function podDlState(id){
+  if (PD.now && PD.now.e.id === id) return { k: "busy", p: PD.now.p };
+  if (PD.q.some(e => e.id === id)) return { k: "wait" };
+  return PD.list[id] ? { k: PD.arm === id ? "arm" : "on" } : { k: "" };
+}
+const PD_LBL = { "": "Descargar episodio", busy: "Cancelar la descarga", wait: "Quitar de la fila de descargas", on: "Borrar la descarga", arm: "Toca otra vez para borrarlo" };
+function podDlLook(id){
+  const s = podDlState(id), w = s.k === "wait" || (s.k === "busy" && s.p < 0);
+  return { cls: "ib pod-dl" + (s.k === "busy" || s.k === "wait" ? " busy" : s.k ? " on" : "") + (s.k === "arm" ? " arm" : "") + (w && s.k === "busy" ? " wait" : ""), p: s.k === "busy" ? (s.p < 0 ? 25 : s.p) : 0, lbl: PD_LBL[s.k],
+    in: s.k === "busy" ? (s.p < 0 ? "" : s.p + "%") : s.k === "wait" ? "…" : ic(s.k === "arm" ? "trash" : s.k === "on" ? "check" : "install"), k: s.k };
+}
+function podDlBtn(e){ const L = podDlLook(e.id); return `<button type="button" class="${L.cls}" style="--p:${L.p}%" data-pod-dl="${e.id}" aria-label="${L.lbl}" title="${L.lbl}" data-notr-in>${L.in}</button>`; }
+function podDlPaint(e){ // only the buttons of this episode, wherever they are
+  const L = podDlLook(e.id), big = $("#podDl");
+  document.querySelectorAll(`.pod-dl[data-pod-dl="${e.id}"]`).forEach(b => { b.className = L.cls; b.style.setProperty("--p", L.p + "%"); if (b.innerHTML !== L.in) b.innerHTML = L.in; b.setAttribute("aria-label", L.lbl); b.title = L.lbl; });
+  if (PC.ep && PC.ep.id === e.id){
+    big.hidden = !!e.net; big.dataset.podDl = e.net ? "" : e.id;
+    const tx = { "": "Descargar episodio", busy: PD.now && PD.now.p >= 0 ? `Descargando ${PD.now.p} %` : "Descargando…", wait: "En la fila de descargas", on: "Descargado", arm: "Toca otra vez para borrarlo" }[L.k];
+    const h = ic(L.k === "arm" ? "trash" : L.k === "on" ? "check" : "install") + "<span>" + tx + "</span>"; if (big.dataset.h !== h){ big.dataset.h = h; big.innerHTML = h; }
+  }
+}
+function podDl(id){
+  const e = podFind(id) || (PC.ep && PC.ep.id === id ? PC.ep : null); if (!e || !e.url || e.net) return;
+  if (PD.now && PD.now.e.id === id){ PD.now.c.abort(); return; }
+  if (PD.q.some(x => x.id === id)){ PD.q = PD.q.filter(x => x.id !== id); podQSave(); podDlPaint(e); return; }
+  if (PD.list[id]){
+    clearTimeout(PD.armT);
+    if (PD.arm !== id){ const was = PD.arm && podFind(PD.arm); PD.arm = id; if (was) podDlPaint(was); PD.armT = setTimeout(() => { PD.arm = ""; podDlPaint(e); }, 4000); toast("Toca otra vez para borrar esta descarga."); podDlPaint(e); return; }
+    PD.arm = ""; podDrop(id).then(() => { toast("Descarga borrada."); podDlPaint(e); paintPod(); }); return;
+  }
+  if (!("caches" in window)){ toast("Este navegador no deja guardar episodios."); return; }
+  if (!navigator.onLine){ toast("Necesitas internet para descargar episodios."); return; }
+  PD.q.push(e); podQSave(); podDlPaint(e); podNext();
+}
+const podLite = ({ d, ...e }) => ({ ...e, d: str(d, 600) });
+const podQSave = () => store.set("podQ", [PD.now && PD.now.e, ...PD.q].filter(Boolean).map(podLite));
+async function podDrop(id){
+  delete PD.list[id]; store.set("podSaved", PD.list);
+  const u = PD.art.get(id); PD.art.delete(id); if (u) setTimeout(() => URL.revokeObjectURL(u), 4000);
+  try { const b = await podBox(); await b.delete(podKey(id)); await b.delete(podKey(id) + ".jpg"); } catch {}
+}
+function podLost(id){ podDrop(id); toast("Ese episodio ya no estaba guardado aquí. Puedes descargarlo otra vez."); }
+async function podNext(){
+  if (PD.now || !PD.q.length) return;
+  const e = PD.q.shift(), n = PD.now = { e, c: new AbortController(), p: -1, got: 0, all: 0 }; podDlPaint(e);
+  let msg = "";
+  try {
+    const got = await podGet(e, n);
+    PD.list[e.id] = { ...podLite(e), ...got, when: Date.now() }; store.set("podSaved", PD.list);
+    msg = `Descargado: “${e.t}”. Ya lo puedes oír sin internet.`; stat("podcast-descargado"); keepSafe(); podArtSave(e);
+  } catch (x){
+    try { await (await podBox()).delete(podKey(e.id)); } catch {}
+    const c = x && (x.code || x.name);
+    msg = n.c.signal.aborted ? "Descarga cancelada." : c === "QuotaExceededError" ? "No cabe: libera espacio en tu dispositivo y vuelve a intentarlo." : c === "closed" ? "Este podcast no permite guardar sus episodios en otras apps. Puedes escucharlo con internet."
+      : !navigator.onLine || c === "cut" ? "Se cortó la descarga. Toca otra vez la flecha para intentarlo." : "No se pudo descargar este episodio. Inténtalo otra vez en un momento.";
+  }
+  PD.now = null; podQSave(); toast(msg); podDlPaint(e); paintPod(); podNext();
+}
+async function podGet(e, n){
+  const box = await podBox(), key = podKey(e.id), o = { signal: n.c.signal, credentials: "omit", referrerPolicy: "no-referrer" };
+  let r = null; try { r = await fetch(e.url, o); } catch (x){ if (n.c.signal.aborted) throw x; if (!navigator.onLine) throw fail("offline"); }
+  if (r){
+    const type = (r.headers.get("content-type") || "").split(";")[0];
+    if (!r.ok || !r.body || /^text\//.test(type)) throw fail(r.ok || r.status === 403 ? "closed" : "http_" + r.status);
+    n.all = +r.headers.get("content-length") || 0;
+    if (n.all > 1e6 && navigator.connection && navigator.connection.type === "cellular") toast(`Descargando con tus datos móviles: ${bytes(n.all)}. Toca otra vez para cancelar.`);
+    const count = new TransformStream({ transform(b, c){ n.got += b.byteLength; const p = n.all ? Math.min(99, Math.floor(n.got / n.all * 100)) : -1; if (p !== n.p){ n.p = p; podDlPaint(e); } c.enqueue(b); } });
+    await box.put(key, new Response(r.body.pipeThrough(count), { headers: { "content-type": /^(audio|video)\//.test(type) ? type : e.vid ? "video/mp4" : "audio/mpeg" } }));
+    if (!n.got || (n.all && n.got < n.all)) throw fail("cut");
+    const b = await (await box.match(key)).blob(); if (!(await readable(b, n.got))) throw fail("cut");
+    return { size: n.got };
+  }
+  // its server only lets it be played: it is saved without looking inside, and then opened to be sure it is all right
+  if (!("serviceWorker" in navigator) || !navigator.serviceWorker.controller) throw fail("closed");
+  const q = await fetch(e.url, { ...o, mode: "no-cors" }).catch(x => { throw n.c.signal.aborted ? x : fail(navigator.onLine ? "closed" : "offline"); });
+  await box.put(key, q);
+  if (!(await podOpens(podRaw(e.id)))) throw fail(navigator.onLine ? "closed" : "cut");
+  return { size: 0, raw: 1 };
+}
+const podRaw = id => "podcast-guardado/" + encodeURIComponent(id);
+const podOpens = u => new Promise(res => { const a = document.createElement(podEl.tagName), end = v => { clearTimeout(t); a.onloadedmetadata = a.onerror = null; a.removeAttribute("src"); a.load(); res(v); }, t = setTimeout(() => end(false), 12000); a.preload = "metadata"; a.muted = true; a.onloadedmetadata = () => end(a.duration > 0); a.onerror = () => end(false); a.src = u; });
+// where to play a downloaded episode from
+async function podSaved(e){
+  const s = PD.list[e.id]; if (s.raw) return navigator.serviceWorker && navigator.serviceWorker.controller ? podRaw(e.id) : e.url;
+  try {
+    const r = await (await podBox()).match(podKey(e.id)); if (!r){ podLost(e.id); return e.url; }
+    const u = URL.createObjectURL(await r.blob()), old = PD.url; PD.url = u; if (old) setTimeout(() => URL.revokeObjectURL(old), 4000); return u;
+  } catch { return e.url; }
+}
+async function podArtSave(e){ // its cover too, small, so it is also there without internet
+  try { const r = await fetch(e.art.replace(/\/\d+x\d+(bb)?(?=[.-])/, "/300x300$1"), { credentials: "omit", referrerPolicy: "no-referrer" }); if (!r.ok) return; const b = await r.blob(); await (await podBox()).put(podKey(e.id) + ".jpg", new Response(b, { headers: { "content-type": b.type || "image/jpeg" } })); PD.art.set(e.id, URL.createObjectURL(b)); } catch {}
+}
+// when Hum opens: what is on the list has to be here, and what is not on the list takes no space
+async function podCheck(){
+  if (!("caches" in window) || (!Object.keys(PD.list).length && !(await caches.has("hum-pods").catch(() => false)))) return;
+  try {
+    const b = await podBox(), has = new Set((await b.keys()).map(r => r.url)); let gone = 0;
+    for (const id of Object.keys(PD.list)) if (!has.has(podKey(id))){ delete PD.list[id]; gone++; }
+    if (gone){ store.set("podSaved", PD.list); toast(gone === 1 ? "Tu navegador borró 1 episodio que tenías descargado." : `Tu navegador borró ${gone} episodios que tenías descargados.`); }
+    for (const u of has){ const id = decodeURIComponent(u.slice(podKey("").length).replace(/\.jpg$/, "")); if (!PD.list[id] && !(PD.now && PD.now.e.id === id)) await b.delete(u); }
+    for (const id of Object.keys(PD.list)){ const r = await b.match(podKey(id) + ".jpg"); if (r && !PD.art.has(id)) PD.art.set(id, URL.createObjectURL(await r.blob())); }
+    if (/^pod/.test(S.view.type)) paintPod();
+  } catch {}
+  // downloads that were left halfway when Hum was closed go on by themselves, unless that would use mobile data
+  const q = store.get("podQ", []); if (!Array.isArray(q) || !q.length || PD.now || PD.q.length) return;
+  const left = q.filter(e => e && e.id && webUrl(e.url) && !PD.list[e.id]);
+  if (left.length && navigator.onLine && !(navigator.connection && navigator.connection.type === "cellular")){ PD.q = left; left.forEach(podDlPaint); podNext(); }
+  else { store.set("podQ", []); if (left.length) toast(left.length === 1 ? "Quedó 1 episodio sin terminar de descargar." : `Quedaron ${left.length} episodios sin terminar de descargar.`); }
+}
+setTimeout(podCheck, 2500);
+
+/* ---------- songs on the internet ----------
+   Only from places that offer them to be heard: whole songs that artists share for free on Audius, and Apple's catalogue
+   with its 30-second samples and links to hear them complete. Nothing is sent until you press search. */
+const NS = { q: "", busy: false, err: "", full: [], demo: [], n: 0, saving: "" };
+const AU = "https://api.audius.co/v1/tracks/";
+const netFind = id => NS.full.find(x => x.id === id) || NS.demo.find(x => x.id === id) || (PC.ep && PC.ep.id === id ? PC.ep : null);
+async function netJson(u){ const c = new AbortController(), to = setTimeout(() => c.abort(), 15000); try { const r = await fetch(u, { signal: c.signal, credentials: "omit", referrerPolicy: "no-referrer" }); if (!r.ok) throw new Error("http"); return await r.json(); } finally { clearTimeout(to); } }
+async function netSearch(q){
+  q = String(q || "").trim(); if (!q) return; const n = ++NS.n;
+  NS.q = q; NS.busy = true; NS.err = ""; NS.full = []; NS.demo = []; stat("buscar-internet"); paintNet();
+  const [a, b] = await Promise.allSettled([
+    netJson(`${AU}search?query=${encodeURIComponent(q)}&limit=20&app_name=HumPlayer`).then(j => (Array.isArray(j.data) ? j.data : []).filter(t => t && /^\w{1,24}$/.test(t.id || "") && t.is_streamable && !t.is_stream_gated && !t.is_delete && !t.is_unlisted && !(t.access && t.access.stream === false)).slice(0, 10)
+      .map(t => ({ id: "au" + t.id, aid: t.id, net: "full", t: str(t.title, 300), show: str(t.user && t.user.name, 200), art: webUrl(t.artwork && (t.artwork["480x480"] || t.artwork["150x150"])), url: `${AU}${t.id}/stream?app_name=HumPlayer`, dur: +t.duration || 0,
+        link: /^\/[^\s"<>]+$/.test(t.permalink || "") ? webUrl("https://audius.co" + t.permalink) : "", dl: !!(t.is_downloadable && !t.is_download_gated && t.access && t.access.download) }))),
+    podApi(`search?media=music&entity=song&country=${podCC}&limit=15&term=${encodeURIComponent(q)}`).then(r => r.filter(x => x.kind === "song" && x.trackId && webUrl(x.previewUrl))
+      .map(x => ({ id: "it" + (+x.trackId), net: "demo", t: str(x.trackName, 300), show: str(x.artistName, 200), art: webUrl(x.artworkUrl100).replace("100x100", "300x300"), url: webUrl(x.previewUrl), dur: 30, long: (+x.trackTimeMillis || 0) / 1000, link: webUrl(x.trackViewUrl) })))
+  ]);
+  if (n !== NS.n) return;
+  NS.full = a.status === "fulfilled" ? a.value : []; NS.demo = b.status === "fulfilled" ? b.value : [];
+  if (a.status !== "fulfilled" && b.status !== "fulfilled") NS.err = navigator.onLine ? "No se pudo buscar en internet. Vuelve a intentarlo en un momento." : "Necesitas internet para buscar canciones nuevas.";
+  NS.busy = false; paintNet();
+}
+const ytFind = e => "https://www.youtube.com/results?search_query=" + encodeURIComponent(`${e.show} ${e.t}`);
+function netLinks(e){
+  const A = (u, t) => u ? `<a class="pill" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : "";
+  return (e.dl ? `<button type="button" class="pill" data-net-save="${e.id}">${NS.saving === e.id ? "Guardando…" : "Guardar en Mis canciones"}</button>` : "") + (e.net === "demo" ? A(ytFind(e), "Completa en YouTube") + A(e.link, "Apple Music") : A(e.link, "Ver en Audius"));
+}
+function netRow(e){
+  const on = S.podOn && PC.ep && PC.ep.id === e.id, l = e.net === "demo" || e.dl ? netLinks(e).replace(/ class="pill"/g, "") : "";
+  return `<div class="pod-r"><button type="button" class="pod-ep${on ? " on" : ""}" data-net="${e.id}"><img src="${esc(e.art || FB)}" alt="" loading="lazy" width="52" height="52">
+    <span><b data-notr>${esc(e.t)}</b><small><span data-notr>${esc(e.show)}</span>${e.long || e.dur ? " · <span>" + fmt(e.long || e.dur) + "</span>" : ""}</small></span>
+    <span class="pi">${ic(on && !podEl.paused ? "pause" : "play")}</span></button>${l ? `<div class="net-l">${l}</div>` : ""}</div>`;
+}
+function netHTML(){
+  const q = S.query.trim(); if (!q) return "";
+  if (NS.q !== q) return `<button type="button" class="add-top net-go" style="margin-left:0" data-act="net-go">${ic("search")}<span>Buscar en internet: <i data-notr style="font-style:normal">${esc(q)}</i></span></button>`;
+  if (NS.busy) return `<p class="note" role="status">Buscando en internet…</p>`;
+  if (NS.err) return `<div class="empty"><b>Sin conexión con la búsqueda</b>${esc(NS.err)}</div>`;
+  if (!NS.full.length && !NS.demo.length) return `<div class="empty"><b>No encontré esa canción en internet</b>Prueba con el nombre de la canción y el del artista.</div>`;
+  return (NS.demo.length ? `<h2 class="shelf-h">En internet</h2><p class="note" style="margin:0 0 8px">Toca una para oír 30 segundos, por cortesía de Apple Music. Para oírla completa, ábrela en YouTube o en Apple Music.</p><div class="pod-list">${NS.demo.map(netRow).join("")}</div>` : "")
+    + (NS.full.length ? `<h2 class="shelf-h">Completas y gratis</h2><p class="note" style="margin:0 0 8px">Las comparten sus artistas en Audius. Se oyen enteras aquí mismo; algunas se pueden guardar.</p><div class="pod-list">${NS.full.map(netRow).join("")}</div>` : "");
+}
+function paintNet(){ const b = $("#netBox"); if (b && S.view.type === "search") b.innerHTML = netHTML(); if (PC.ep && PC.ep.net) $("#podNet").innerHTML = netLinks(PC.ep); }
+function netNext(){ // whole songs go on with the next result
+  const e = PC.ep; if (!S.podOn || !e || e.net !== "full") return; const i = NS.full.findIndex(x => x.id === e.id), nx = i >= 0 && NS.full[i + 1]; if (nx) podOpen(nx);
+}
+async function netSave(e){ // only the songs whose artist lets them be downloaded
+  if (!e || !e.dl || NS.saving) return; NS.saving = e.id; paintNet(); toast(`Descargando “${e.t}”…`);
+  try {
+    const r = await fetch(`${AU}${e.aid}/download?app_name=HumPlayer`, { credentials: "omit", referrerPolicy: "no-referrer" }); if (!r.ok) throw new Error("http");
+    const b = await r.blob(), ty = (b.type || "").split(";")[0], ext = { "audio/wav": "wav", "audio/x-wav": "wav", "audio/wave": "wav", "audio/flac": "flac", "audio/x-flac": "flac", "audio/mp4": "m4a", "audio/aac": "aac", "audio/ogg": "ogg" }[ty] || "mp3";
+    if (!b.size || /^(text|application\/json)/.test(ty)) throw new Error("type");
+    const cl = x => x.replace(/[\\/:*?"<>|\x00-\x1f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 90);
+    await addFiles([new File([b], `${cl(e.show) || "Audius"} - ${cl(e.t) || "Canción"}.${ext}`, { type: /^audio\//.test(ty) ? ty : "audio/mpeg" })]); stat("cancion-guardada");
+  } catch { toast(navigator.onLine ? "No se pudo guardar esta canción. Inténtalo otra vez en un momento." : "Necesitas internet para guardar esta canción."); }
+  NS.saving = ""; paintNet();
+}
+
 document.addEventListener("submit", e => { if (e.target.id === "podForm"){ e.preventDefault(); $("#podQ").blur(); podSearch($("#podQ").value); } });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "mvUrl"){ e.preventDefault(); mvSave(); }
@@ -10494,6 +10777,9 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("click", e => {
   const c = s => e.target.closest(s); let x;
+  if ((x = c("[data-pod-dl]"))){ podDl(x.dataset.podDl); return; }
+  if ((x = c("[data-net]"))){ podOpen(netFind(x.dataset.net)); paintNet(); return; }
+  if ((x = c("[data-net-save]"))){ netSave(netFind(x.dataset.netSave) || PC.ep); return; }
   if ((x = c("[data-pod-ep]"))){ podOpen(podFind(x.dataset.podEp)); return; }
   if ((x = c("[data-pod-show]"))){ openPodShow(x.dataset.podShow); return; }
   if ((x = c("[data-pod-topic]"))){ $("#podQ").value = x.dataset.podTopic; podSearch(x.dataset.podTopic); return; }
@@ -10507,7 +10793,8 @@ document.addEventListener("click", e => {
   if (a === "pod-close") podLeave();
   if (a === "pod-fp") openPodFp();
   if (a === "pod-fp-close") closePodFp();
-  if (a === "pod-show" && PC.ep) openPodShow(PC.ep.sid);
+  if (a === "pod-show" && PC.ep){ if (!PC.ep.net) openPodShow(PC.ep.sid); else if (PC.ep.link) window.open(PC.ep.link, "_blank", "noopener"); }
+  if (a === "net-go") netSearch(S.query);
   if (a === "pod-more"){ PC.more += 50; paintPod(); }
   if (a === "pod-sub"){ const id = x.dataset.id, s = PC.shows[id]; if (PC.subs[id]) delete PC.subs[id]; else if (s) PC.subs[id] = { ...s, u: Date.now() }; store.set("pods", PC.subs); paintPod(); }
   if (a === "vid-full") vidFull(x.parentElement);
@@ -10537,7 +10824,7 @@ window.addEventListener("appinstalled", () => { installEvt = null; try { window.
 /* ---------- always the newest Hum ----------
    Hum asks the site for a new version when it opens, when you come back to it and every 30 minutes. If one arrives
    while you are listening, a small notice offers to update (it never reloads by itself, so your song is not cut). */
-const APP_V = "1.20.0";
+const APP_V = "1.21.0";
 if ("serviceWorker" in navigator && location.protocol === "https:"){
   let hadCtl = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").then(reg => {
@@ -10614,16 +10901,37 @@ async function readSongs(){
     const keys = await idbReq("readonly", s => s.getAllKeys());
     for (const k of keys){ try { const r = await idbReq("readonly", s => s.get(k)); if (r) out.push(r); } catch {} }
   }
-  let au = []; // the audio, kept apart
-  try { au = await audReq("readonly", s => s.getAll()); }
-  catch { try { for (const k of await audReq("readonly", s => s.getAllKeys())){ try { const a = await audReq("readonly", s => s.get(k)); if (a) au.push(a); } catch {} } } catch {} }
-  au.forEach(a => { if (a.blob && a.blob.size) AUD.set(a.id, a.blob); });
+  const au = await readAudio(); S.audLate = !au; // the audio, kept apart
+  (au || []).forEach(a => { if (a.blob && a.blob.size) AUD.set(a.id, a.blob); });
   const ids = new Set(out.map(r => r.id)), twice = [];
   out.forEach(r => { const b = AUD.get(r.id); if (b){ if (r.blob) twice.push(r); r.blob = b; } });
   if (twice.length) setTimeout(async () => { for (const r of twice) await putRec(r); }, 9000); // moved halfway: one copy is enough
-  const lost = all && out.length ? [...AUD.keys()].filter(id => !ids.has(id)) : []; // audio of songs that are no longer here
-  if (lost.length){ lost.forEach(id => AUD.delete(id)); audReq("readwrite", s => { lost.forEach(id => s.delete(id)); return null; }).catch(() => {}); }
+  // audio of songs that are not in the list: it waits here for two weeks (they may come back from your Drive, and then
+  // nothing has to be downloaded again) and only after that is it taken off
+  const was = store.get("orphans", {}) || {}, orp = {}, now = Date.now(), old = [];
+  if (all && au) for (const id of AUD.keys()) if (!ids.has(id)){ orp[id] = +was[id] || now; if (now - orp[id] > 12096e5){ old.push(id); delete orp[id]; } }
+  if (au) store.set("orphans", orp);
+  if (old.length){ old.forEach(id => AUD.delete(id)); audReq("readwrite", s => { old.forEach(id => s.delete(id)); return null; }).catch(() => {}); }
+  KEPT.clear(); out.forEach(r => { if (r.blob) KEPT.add(r.id); });
   return out;
+}
+// every saved audio, or null if the phone does not give access to it yet
+async function readAudio(){
+  try { return await audReq("readonly", s => s.getAll()); }
+  catch {
+    try { const au = []; for (const k of await audReq("readonly", s => s.getAllKeys())){ try { const a = await audReq("readonly", s => s.get(k)); if (a) au.push(a); } catch {} } return au; }
+    catch { return null; }
+  }
+}
+// the phone was slow to give access to the saved audio: the songs are not lost, so keep asking and put it back in place
+async function lateAudio(){
+  for (let i = 0; i < 20; i++){
+    await new Promise(r => setTimeout(r, Math.min(20000, 1500 * (i + 1))));
+    const au = await readAudio(); if (!au) continue;
+    for (const a of au){ if (!a.blob || !a.blob.size) continue; AUD.set(a.id, a.blob); const t = BYID[a.id]; if (t && t.user && !t.rec.blob) haveAudio(t.rec, a); }
+    S.audLate = false; paintAcct(); paint(); return true;
+  }
+  return false;
 }
 // After days without opening Hum, the phone may take a while to give access to what is saved: keep asking before giving up
 async function openLibrary(){
@@ -10642,7 +10950,8 @@ openLibrary().catch(() => { S.saveFailed = true; return []; }).then(async recs =
   (pls || []).sort((a, b) => a.added - b.added).forEach(addImported);
   if (demoOff()) leaveDemo();
   renderLib(); if (S.view.type !== "search") renderView(); paint();
-  startSync(); if (USER.some(id => BYID[id].rec.blob)) keepSafe(); setTimeout(checkSaved, 6000);
+  const open = () => { if (!S.saveFailed) checkKept(USER.length); startSync(); if (USER.some(id => BYID[id].rec.blob)) keepSafe(); setTimeout(checkSaved, 6000); };
+  if (S.audLate) lateAudio().then(open); else open();
   // opened from a shared-playlist link
   const shared = (location.hash.match(/lista=([\w-]{10,200})/) || [])[1];
   if (shared){ history.replaceState(null, "", location.pathname + location.search); openShared(shared).then(id => { if (id) go({ type: "list", id }); }); }
