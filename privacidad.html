@@ -32,7 +32,7 @@ a{color:var(--accent)}
 <p>Si eliges “Continuar con Google”, la app usa el permiso <b>drive.file</b> de Google Drive para guardar una copia de tus canciones, playlists y me gusta en <b>tu propio Google Drive</b>, y así tenerlos en todos tus dispositivos.</p>
 <ul>
   <li>La app solo puede ver y modificar los archivos que ella misma creó en tu Drive. No puede ver el resto de tus archivos.</li>
-  <li>Tus datos van directamente de tu dispositivo a tu Google Drive. Hum Player no tiene servidores propios que los reciban o guarden.</li>
+  <li>Tus datos van directamente de tu dispositivo a tu Google Drive. Hum Player no tiene servidores propios que reciban o guarden tus canciones, tus playlists ni tu cuenta. Lo único que pasa por un servidor de Hum es el nombre de una canción de internet cuando pides oírla completa, y está explicado en «Videos».</li>
   <li>Lo único que la app lee de tu cuenta es tu nombre y correo, para mostrarte con qué cuenta entraste.</li>
   <li>No vendemos ni compartimos tus datos con nadie.</li>
 </ul>
@@ -96,6 +96,7 @@ a{color:var(--accent)}
 <h2>Videos</h2>
 <p>Los videos que añades desde tu dispositivo se tratan igual que tus canciones: se guardan en tu dispositivo y, si iniciaste sesión, en tu Google Drive.</p>
 <p>Si le pones a una canción o a un episodio un video de YouTube, se ve en el reproductor oficial de YouTube en su modo de privacidad mejorada (youtube-nocookie.com). Solo se conecta con YouTube cuando abres ese video, y entonces aplica la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>. El enlace del video de una canción se guarda con ella.</p>
+<p>Para oír completa una canción de internet, Hum usa los servicios de la API de YouTube. Al tocarla, el nombre de la canción, el del artista y el país de tu idioma se envían a un servidor de Hum en Cloudflare, que pregunta a la búsqueda oficial de YouTube (googleapis.com) qué video es. El video se ve en el reproductor de YouTube. Ese servidor recuerda qué video es cada canción por un máximo de 25 días, sin anotar quién la pidió. Para que nadie se acabe las búsquedas de todos, cuenta cuántas hace cada conexión al día con un código que cambia a diario, no con tu dirección IP, y lo borra al día siguiente. Hum no guarda nada de tu cuenta de YouTube; en tu dispositivo también queda anotado, por un máximo de 25 días, qué video corresponde a cada canción. Al usarlo aceptas los <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Términos del Servicio de YouTube</a>, y aplica la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
 <h2>Clima</h2>
 <p>Si usas «Música para tu clima», la app pide tu ubicación una vez, la redondea a unos 10 km y la envía solo a Open-Meteo (open-meteo.com) para saber el tiempo que hace. La ubicación redondeada se guarda en tu dispositivo.</p>
 
